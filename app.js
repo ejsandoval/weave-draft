@@ -3,24 +3,28 @@ import { Hsluv } from "hsluv";
 
 import { lerpHsluv } from "./utils/lerp";
 
-export const SIZE = 30;
+export const SIZE = 20;
 let cols;
 let rows;
 let warps = [];
 const MARGIN = 40;
 const GUTTER = 20;
-let shafts = 4;
-let threads = 16;
-let treadles = 4;
-let steps = 20;
+let shafts = 8;
+let threads = 32;
+let treadles = 8;
+let steps = 32;
 let threading;
 let drawdown;
 let tieUp;
 let treadling;
 const color1hex = "#FF38F0";
-const color2hex = "#570088";
-const colorSteps = 4;
-const backgroundThreadColor = "#FFFFFF";
+const color2hex = "#680993";
+const backgroundThreadColor = "#570088";
+// BLACK AND WHITE
+// const color1hex = "#000";
+// const color2hex = "#000";
+// const backgroundThreadColor = "#fff";
+const colorSteps = 8;
 
 import Threading from "./components/Threading";
 import Drawdown from "./components/DrawDown";
@@ -52,6 +56,7 @@ const sketch = (p) => {
       MARGIN,
       MARGIN + shafts * SIZE + GUTTER,
       colors,
+      backgroundThreadColor,
     );
     tieUp = new TieUp(
       p,

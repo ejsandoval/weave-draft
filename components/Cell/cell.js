@@ -9,6 +9,8 @@ export default class Cell {
     filled = false,
     showBorder = true,
     c = { h: 0, s: 0, l: 0 },
+    bgC,
+    type = "rect",
   ) {
     this.p = p;
     this.position = this.p.createVector(x, y);
@@ -20,6 +22,8 @@ export default class Cell {
     color.hsluv_l = c.l;
     color.hsluvToHex();
     this.c = this.p.color(color.hex);
+    this.bgC = bgC;
+    this.type = type;
   }
 
   click() {
@@ -40,9 +44,22 @@ export default class Cell {
 
   display() {
     this.p.fill(255);
+    this.bgC && this.p.fill(this.p.color(this.bgC));
     !this.showBorder && this.p.noStroke();
     if (this.filled) this.p.fill(this.c);
-    this.p.rect(this.position.x, this.position.y, SIZE, SIZE);
+    if (this.type === "rect") {
+      this.p.rect(this.position.x, this.position.y, SIZE, SIZE);
+    } else {
+      this.p.fill(this.p.color(this.bgC));
+      this.p.rect(this.position.x, this.position.y, SIZE, SIZE);
+      if (this.filled) this.p.fill(this.c);
+      this.p.ellipse(
+        this.position.x + SIZE / 2,
+        this.position.y + SIZE / 2,
+        SIZE,
+        SIZE,
+      );
+    }
     this.p.noFill();
   }
 

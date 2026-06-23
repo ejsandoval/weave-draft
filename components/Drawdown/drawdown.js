@@ -3,7 +3,7 @@ import Cell from "../Cell";
 import { SIZE } from "../../app";
 
 export default class Drawdown {
-  constructor(p, threads, steps, x, y, colors) {
+  constructor(p, threads, steps, x, y, colors, backgroundColor) {
     this.p = p;
     this.position = this.p.createVector(x, y);
     this.cols = threads;
@@ -19,6 +19,7 @@ export default class Drawdown {
           true,
           false,
           colors[(threads - 1 - i) % colors.length],
+          backgroundColor,
         );
       }
     }
