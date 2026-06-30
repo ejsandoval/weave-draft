@@ -1,21 +1,27 @@
 import Cell from "../Cell";
+import { SIZE, GAP } from "../../constants";
 
-import { SIZE } from "../../app";
+const NS = "http://www.w3.org/2000/svg";
+const STRIDE = SIZE + GAP;
 
 export default class Threading {
-  constructor(p, shafts, threads, x, y, colors = []) {
-    this.p = p;
-    this.position = this.p.createVector(x, y);
+  constructor(svg, shafts, threads, x, y, colors = []) {
+    this.position = { x, y };
     this.rows = shafts;
     this.cols = threads;
     this.cells = [];
+
+    this.group = document.createElementNS(NS, "g");
+    this.group.setAttribute("transform", `translate(${x}, ${y})`);
+    svg.appendChild(this.group);
+
     for (let i = 0; i < this.cols; i++) {
       this.cells[i] = [];
       for (let j = 0; j < this.rows; j++) {
         this.cells[i][j] = new Cell(
-          this.p,
-          SIZE * i,
-          SIZE * j,
+          this.group,
+          STRIDE * i,
+          STRIDE * j,
           false,
           true,
           colors[(threads - 1 - i) % colors.length],
@@ -25,14 +31,11 @@ export default class Threading {
   }
 
   display() {
-    this.p.push();
-    this.p.translate(this.position.x, this.position.y);
     for (let i = 0; i < this.cols; i++) {
       for (let j = 0; j < this.rows; j++) {
         this.cells[i][j].display();
       }
     }
-    this.p.pop();
   }
 
   getCells() {
@@ -43,21 +46,14 @@ export default class Threading {
     return {
       x: this.position.x,
       y: this.position.y,
-      w: this.cols * SIZE,
-      h: this.rows * SIZE,
+      w: this.cols * STRIDE,
+      h: this.rows * STRIDE,
     };
   }
 
   isInside(x, y) {
-    let dimensions = this.getDimensions();
-    if (
-      x > dimensions.x &&
-      x < dimensions.x + dimensions.w &&
-      y > dimensions.y &&
-      y < dimensions.y + dimensions.h
-    )
-      return true;
-    else return false;
+    const d = this.getDimensions();
+    return x > d.x && x < d.x + d.w && y > d.y && y < d.y + d.h;
   }
 
   clicked(x, y) {
