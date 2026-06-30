@@ -21,7 +21,7 @@ export default class DrawdownCell {
     this.bgC = bgC || "#ffffff";
     this.type = type;
     this._suppressFill = false;
-    this.c = formatHex(c);
+    this.c = c;
   }
 
   click() {

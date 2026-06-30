@@ -21,13 +21,7 @@ export default class Cell {
     this.bgC = bgC || "#ffffff";
     this.type = type;
     this._suppressFill = false;
-
-    const color = new Hsluv();
-    color.hsluv_h = c.h;
-    color.hsluv_s = c.s;
-    color.hsluv_l = c.l;
-    color.hsluvToHex();
-    this.c = color.hex;
+    this.c = c;
 
     if (type !== "rect") {
       this.bgRect = document.createElementNS(NS, "rect");

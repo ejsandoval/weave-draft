@@ -1,4 +1,4 @@
-import { converter, interpolate, interpolatorLinear } from "culori";
+import { converter, interpolate, interpolatorLinear, formatHex } from "culori";
 import { SIZE, GAP } from "./constants";
 
 const MARGIN = 40;
@@ -51,7 +51,7 @@ let colorInterpolator = interpolate([color1, color2], "oklch", {
 });
 const colors = Array(colorSteps)
   .fill(0)
-  .map((_, i) => colorInterpolator(i / (colorSteps - 1)));
+  .map((_, i) => formatHex(colorInterpolator(i / (colorSteps - 1))));
 
 const threading = new Threading(svg, shafts, threads, MARGIN, MARGIN, colors);
 const drawdown = new Drawdown(
